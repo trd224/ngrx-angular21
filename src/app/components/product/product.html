@@ -1,0 +1,23 @@
+<div class="product-card">
+  <div class="image-wrapper">
+    <img src="https://via.placeholder.com/300x300" alt="Product Image" />
+    <!-- <span class="badge">New</span> -->
+  </div>
+
+  <div class="content">
+    <h3 class="title">{{product()?.title}}</h3>
+    <p class="description">
+      {{product()?.description}}
+    </p>
+
+    <div class="price-row">
+      <span class="price">₹ {{product()?.price}}</span>
+      <!-- <span class="old-price">₹3,999</span> -->
+    </div>
+
+    <div class="actions">
+      <button class="btn outline">Wishlist</button>
+      <button class="btn primary">Add to Cart</button>
+    </div>
+  </div>
+</div>
