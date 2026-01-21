@@ -1,7 +1,9 @@
-import { IProduct } from "../models/product.interface";
-import { counterState } from "./counter/counter.reducer";
+import { CartState } from "./cart/cart.reducer";
+import { CounterState } from "./counter/counter.reducer";
+import { ProductState } from "./product/product.reducer";
 
 export interface AppState {
-    counter: counterState,
-    products: IProduct[]
+    counter: CounterState,
+    products: ProductState
+    cart: CartState
 }

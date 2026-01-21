@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { IProduct } from '../models/product.interface';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -10,6 +10,12 @@ export class ProductService {
    http = inject(HttpClient);
 
   getAllProduct(): Observable<IProduct[]>{
-    return this.http.get<IProduct[]>('https://fakestoreapi.com/products');
+    return this.http.get<IProduct[]>('https://fakestoreapi.com/products').pipe(
+      map((products) => {
+        return products.map((product) => {
+          return {...product, quantity: 1}
+        })
+      })
+    )
   }
 }

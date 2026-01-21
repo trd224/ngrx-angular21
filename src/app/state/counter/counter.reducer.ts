@@ -1,25 +1,25 @@
 import { createReducer, on } from "@ngrx/store"
 import { decrement, increment, reset } from "./counter.actions"
 
-export interface counterState {
+export interface CounterState {
  count: number
 }
 
-export const initialCounterState : counterState= {
+export const initialCounterState : CounterState= {
     count: 0
 }
 
 export const counterReducer = createReducer(
     initialCounterState,
-    on(increment, (state: counterState) => {
-        console.log(state)
+    on(increment, (state: CounterState) => {
+       // console.log(state)
         return {
             ...state,
             count: state.count + 1
         }
     }),
-    on(decrement, (state: counterState ) => ({...state, count: state.count - 1})),
-    on(reset, (state: counterState) => ({...state, count: 0})),
+    on(decrement, (state: CounterState ) => ({...state, count: state.count - 1})),
+    on(reset, (state: CounterState) => ({...state, count: 0})),
 
 
 )

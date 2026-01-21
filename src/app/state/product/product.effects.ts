@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ProductService } from '../../services/product.service';
-import {loadProducts, loadProductsSuccess, loadProductsFailure } from './product.actions';
+import * as ProductActions from './product.actions';
 import { catchError, map, mergeMap, of } from 'rxjs';
 
 @Injectable()
@@ -12,14 +12,14 @@ export class ProductEffects {
 
   loadProducts$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(loadProducts),
+      ofType(ProductActions.loadProducts),
       mergeMap(() =>
         this.productService.getAllProduct().pipe(
           map(products =>
-            loadProductsSuccess({ products })
+            ProductActions.loadProductsSuccess({ products })
           ),
           catchError(error =>
-            of(loadProductsFailure({ error }))
+            of(ProductActions.loadProductsFailure({ error }))
           )
         )
       )

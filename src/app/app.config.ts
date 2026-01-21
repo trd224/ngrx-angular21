@@ -9,6 +9,7 @@ import { provideHttpClient, withFetch } from '@angular/common/http';
 import { productReducer } from './state/product/product.reducer';
 import { ProductEffects } from './state/product/product.effects';
 import { provideEffects } from '@ngrx/effects';
+import { cartReducer } from './state/cart/cart.reducer';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,6 +20,7 @@ export const appConfig: ApplicationConfig = {
     provideStore(),
     provideState({name: "counter", reducer: counterReducer}),
     provideState({ name: 'products', reducer: productReducer }),
+    provideState({ name: 'cart', reducer: cartReducer }),
     provideEffects([ProductEffects]),
 ]
 };

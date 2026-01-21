@@ -12,3 +12,8 @@ export const selectProductLoading = createSelector(
     selectProductState,
     state => state.loading
 )
+
+export const selectProductError = createSelector(
+    selectProductState,
+    state => state.error
+)

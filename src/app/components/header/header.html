@@ -1,0 +1,17 @@
+<header class="app-header">
+  <div class="logo">
+    <img src="assets/logo.png" alt="Logo" />
+    <span>ShopKart</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">About</a>
+  </nav>
+
+  <div class="cart" (click)="goToCart()">
+    <i class="cart-icon">🛒</i>
+    <span class="cart-count">{{cartCount$()}}</span>
+  </div>
+</header>

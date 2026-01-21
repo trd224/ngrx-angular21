@@ -5,8 +5,8 @@ import { Product } from '../../components/product/product';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AppState } from '../../state/app.state';
 import { Store } from '@ngrx/store';
-import { selectAllProduct } from '../../state/product/product.selectors';
-import { loadProducts } from '../../state/product/product.actions';
+import * as ProductSelectors from '../../state/product/product.selectors';
+import * as ProductActions from '../../state/product/product.actions';
 
 @Component({
   selector: 'app-products',
@@ -28,10 +28,11 @@ export class Products {
   private store = inject(Store<AppState>)
 
   // Signal from NgRx store (SSR-safe)
-  products$ = this.store.selectSignal(selectAllProduct);
+  products$ = this.store.selectSignal(ProductSelectors.selectAllProduct);
+  error$ = this.store.selectSignal(ProductSelectors.selectProductError);
 
   constructor(){
-    this.store.dispatch(loadProducts());
+    this.store.dispatch(ProductActions.loadProducts());
   }
 
 }

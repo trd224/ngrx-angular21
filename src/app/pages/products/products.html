@@ -1,6 +1,12 @@
 <div class="product-grid">
-    @for(product of products$(); track product.id){
-        <app-product [product]="product"></app-product>
+    @if (error$()) {
+        <h1>Somthing went wrong</h1>
     }
+    @else {
+        @for(product of products$(); track product.id){ 
+        <app-product [product]="product"></app-product>
+      }
+    }
+    
     
 </div>
