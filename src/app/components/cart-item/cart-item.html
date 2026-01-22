@@ -1,0 +1,21 @@
+<div class="cart-item">
+       <img src="https://via.placeholder.com/120" alt="product" />
+
+       <div class="item-details">
+              <h3>{{item()?.title}}</h3>
+              <p class="category">{{item()?.category}}</p>
+              <p class="description">{{item()?.description}}</p>
+
+              <div class="rating">⭐ 4.5 <span>(120 reviews)</span></div>
+       </div>
+
+       <div class="item-price">
+              <p class="price">₹ {{item()?.price}}</p>
+              <div class="qty-controls">
+              <button (click)="decrement(item()?.id)">-</button>
+              <span>{{item()?.quantity}}</span>
+              <button (click)="increment(item()?.id)">+</button>
+              </div>
+              <button class="remove-btn" (click)="removeItem(item()?.id)">Remove</button>
+       </div>
+       </div>

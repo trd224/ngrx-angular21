@@ -1,3 +1,21 @@
- @for(item of cartItems$(); track item.id){ 
+<!-- @for(item of cartItems$(); track item.id){ 
         <h1>{{item.title}}</h1>
- }
+ } -->
+
+<div class="cart-container">
+  <div class="cart-left">
+    <h2>Your Cart</h2>
+
+    <!-- Static cart item -->
+     @for(item of cartItems(); track item.id){
+       <app-cart-item [item]="item"></app-cart-item>
+     }
+    
+
+  </div>
+
+  <!-- Right side price summary -->
+  <div class="cart-right">
+       <app-total-price-board></app-total-price-board>
+  </div>
+</div>

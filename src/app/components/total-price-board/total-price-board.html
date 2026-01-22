@@ -1,0 +1,25 @@
+  <h3>Price Details</h3>
+
+    <div class="price-row">
+      <span>Subtotal</span>
+      <span>₹ {{subTotal()}}</span>
+    </div>
+
+    <div class="price-row">
+      <span>Delivery</span>
+      <span>₹ {{deliveryPrice()}}</span>
+    </div>
+
+    <div class="price-row discount">
+      <span>Discount</span>
+      <span>- ₹ {{discount()}}</span>
+    </div>
+
+    <hr />
+
+    <div class="price-row total">
+      <span>Total</span>
+      <span>₹ {{totalPrice()}}</span>
+    </div>
+
+    <button class="checkout-btn">Proceed to Checkout</button>
